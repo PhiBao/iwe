@@ -4,8 +4,7 @@ import { AppError } from '../middleware/errors';
 import type { AppEnv } from '../middleware/scope';
 import { verifyChain } from '../services/chain';
 
-interface EventRowLite {
-  id: string;
+interface EventRowLite {  id: string;
   seq: number;
   type: string;
   payload_json: string;
@@ -36,10 +35,19 @@ function publicEvent(e: EventRowLite, nameById: Map<string, string>, roundIdx: M
   };
 }
 
+/** "demo" resolves to the current demo circle so the landing page can link to it stably. */
+async function resolveCircleId(db: D1Database, id: string): Promise<string> {
+  if (id !== 'demo') return id;
+  const row = await db
+    .prepare('SELECT id FROM circles WHERE is_demo = 1 ORDER BY created_at DESC LIMIT 1')
+    .first<{ id: string }>();
+  return row?.id ?? id;
+}
+
 /** Mounted at /api/public - no session required, but no private data is exposed. */
 export const publicRoutes = new Hono<AppEnv>()
   .get('/circles/:id', async (c) => {
-    const circle = await getCircle(c.env.DB, c.req.param('id'));
+    const circle = await getCircle(c.env.DB, await resolveCircleId(c.env.DB, c.req.param('id')));
     if (!circle) throw new AppError(404, 'not_found', 'Book not found');
     const members = (await listMembers(c.env.DB, circle.id)).results;
     const rounds = (await listRounds(c.env.DB, circle.id)).results;
@@ -65,7 +73,7 @@ export const publicRoutes = new Hono<AppEnv>()
     });
   })
   .get('/circles/:id/proof', async (c) => {
-    const circle = await getCircle(c.env.DB, c.req.param('id'));
+    const circle = await getCircle(c.env.DB, await resolveCircleId(c.env.DB, c.req.param('id')));
     if (!circle) throw new AppError(404, 'not_found', 'Book not found');
     const events = (await listEvents(c.env.DB, circle.id)).results;
     return c.json({
