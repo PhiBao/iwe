@@ -3,10 +3,11 @@ import { parseFlexibleDate } from '@/shared/dates';
 import { ulid } from '@/shared/ids';
 import { extractionResultSchema } from '@/shared/schemas';
 import type { ExtractedTransfer } from '@/shared/types';
-import { getEvidence, listMembers, listRounds } from '../db/queries';
+import { getCircle, getEvidence, listEvents, listMembers, listRounds } from '../db/queries';
 import type { Env } from '../env';
 import { AppError } from '../middleware/errors';
 import { enforceRateLimit } from '../middleware/rate-limit';
+import { matchTransfer, type AcceptedRef } from '../services/matching';
 import { redactPII } from '../services/redact';
 import { callLLM, type LlmMessage } from './client';
 import { buildExtractionUser, EXTRACTION_SYSTEM, VISION_USER_TEXT } from './prompts';
@@ -136,15 +137,57 @@ async function persistProposals(
   db: D1Database,
   circleId: string,
   evidenceId: string,
+  evidenceSha256: string,
   transfers: ExtractedTransfer[],
 ): Promise<number> {
+  const circle = await getCircle(db, circleId);
+  const members = (await listMembers(db, circleId)).results.map((m) => ({
+    id: m.id,
+    name: m.name,
+    aliases: JSON.parse(m.aliases_json) as string[],
+  }));
+  const rounds = (await listRounds(db, circleId)).results.map((r) => ({
+    id: r.id,
+    idx: r.idx,
+    dueDate: r.due_date,
+    beneficiaryMemberId: r.beneficiary_member_id,
+  }));
+  const events = (await listEvents(db, circleId)).results.filter((e) => e.type === 'contribution');
+  const acceptedProposals = (
+    await db
+      .prepare("SELECT reference, matched_member_id, matched_round_id FROM proposals WHERE circle_id = ? AND status = 'accepted'")
+      .bind(circleId)
+      .all<{ reference: string | null; matched_member_id: string | null; matched_round_id: string | null }>()
+  ).results;
+  const accepted: AcceptedRef[] = [
+    ...events.map((e) => {
+      const p = JSON.parse(e.payload_json) as { memberId?: string; roundId?: string; evidenceSha256?: string };
+      return { memberId: p.memberId, roundId: p.roundId, evidenceSha256: p.evidenceSha256 };
+    }),
+    ...acceptedProposals.map((p) => ({ reference: p.reference, memberId: p.matched_member_id, roundId: p.matched_round_id })),
+  ];
+
   const createdAt = new Date().toISOString();
-  const statements = transfers.map((t) =>
-    db
+  const statements = transfers.map((t) => {
+    const match = matchTransfer(
+      {
+        rawMemberName: t.memberNameRaw,
+        amountKobo: t.amountKobo,
+        paidAt: t.paidAt,
+        reference: t.reference,
+        transferStatus: t.transferStatus,
+        evidenceSha256,
+      },
+      members,
+      rounds,
+      accepted,
+      circle?.contribution_kobo ?? 0,
+    );
+    return db
       .prepare(
         `INSERT INTO proposals (id, circle_id, evidence_id, raw_member_name, amount_kobo, paid_at, bank, reference,
           transfer_status, confidence, source_quote, matched_member_id, matched_round_id, match_kind, anomaly_json, status, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, 'unassigned', '[]', 'proposed', ?)`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'proposed', ?)`,
       )
       .bind(
         ulid(),
@@ -158,9 +201,13 @@ async function persistProposals(
         t.transferStatus,
         t.confidence,
         t.sourceQuote,
+        match.memberId,
+        match.roundId,
+        match.matchKind,
+        JSON.stringify(match.anomalies),
         createdAt,
-      ),
-  );
+      );
+  });
   if (statements.length) await db.batch(statements);
   return transfers.length;
 }
@@ -181,7 +228,7 @@ export async function extractFromEvidence(
   if (evidence.kind === 'text') {
     await enforceRateLimit(db, circleId, LIMITS.extractionPerCirclePerDay);
     const transfers = await extractTransfers(env, evidence.text_content ?? '', members, rounds);
-    return { proposals: await persistProposals(db, circleId, evidenceId, transfers) };
+    return { proposals: await persistProposals(db, circleId, evidenceId, evidence.sha256, transfers) };
   }
 
   await enforceRateLimit(db, circleId, LIMITS.visionPerCirclePerDay);
@@ -190,5 +237,5 @@ export async function extractFromEvidence(
   if (!object) throw new AppError(404, 'not_found', 'Receipt file missing');
   const bytes = new Uint8Array(await object.arrayBuffer());
   const transfers = await extractTransfersFromImage(env, bytes, evidence.mime ?? 'image/png', members, rounds);
-  return { proposals: await persistProposals(db, circleId, evidenceId, transfers) };
+  return { proposals: await persistProposals(db, circleId, evidenceId, evidence.sha256, transfers) };
 }

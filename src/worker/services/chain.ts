@@ -36,7 +36,7 @@ export async function appendEvent(
   db: D1Database,
   circleId: string,
   type: EventType,
-  payload: Record<string, unknown>,
+  payload: object,
 ): Promise<AppendedEvent> {
   const payloadJson = canonicalJson(payload);
   for (let attempt = 0; attempt < 3; attempt++) {

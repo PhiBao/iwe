@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { createCircleSchema } from '@/shared/schemas';
-import { getCircle, listMembers } from '../db/queries';
+import { getCircle, listMembers, listRounds } from '../db/queries';
 import { AppError } from '../middleware/errors';
 import { requireCircleMember, type AppEnv } from '../middleware/scope';
 import { createCircle } from '../services/circles';
@@ -23,6 +23,7 @@ export const circles = new Hono<AppEnv>()
     const circle = await getCircle(c.env.DB, c.req.param('id'));
     if (!circle) throw new AppError(404, 'not_found', 'Book not found');
     const members = await listMembers(c.env.DB, circle.id);
+    const rounds = await listRounds(c.env.DB, circle.id);
     return c.json({
       circle: {
         id: circle.id,
@@ -42,6 +43,13 @@ export const circles = new Hono<AppEnv>()
         phone: m.phone,
         payoutPosition: m.payout_position,
         joinedAt: m.joined_at,
+      })),
+      rounds: rounds.results.map((r) => ({
+        id: r.id,
+        idx: r.idx,
+        dueDate: r.due_date,
+        beneficiaryMemberId: r.beneficiary_member_id,
+        status: r.status,
       })),
     });
   });

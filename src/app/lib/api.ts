@@ -38,6 +38,7 @@ export interface CircleResponse {
     createdAt: string;
   };
   members: Array<{ id: string; name: string; phone: string | null; payoutPosition: number; joinedAt: string | null }>;
+  rounds: Array<{ id: string; idx: number; dueDate: string; beneficiaryMemberId: string; status: 'open' | 'settled' }>;
 }
 
 export interface EvidenceItem {
@@ -93,4 +94,82 @@ export function uploadEvidence(circleId: string, file: File) {
 
 export function deleteEvidence(evidenceId: string) {
   return api<{ ok: boolean }>(`/api/evidence/${evidenceId}`, { method: 'DELETE' });
+}
+
+export interface ProposalItem {
+  id: string;
+  evidenceId: string;
+  rawMemberName: string | null;
+  amountKobo: number | null;
+  paidAt: string | null;
+  bank: string | null;
+  reference: string | null;
+  transferStatus: 'successful' | 'failed' | 'pending' | 'unknown';
+  confidence: number;
+  sourceQuote: string;
+  matchedMemberId: string | null;
+  matchedRoundId: string | null;
+  matchKind: string;
+  anomalies: string[];
+  status: 'proposed' | 'accepted' | 'rejected';
+  createdAt: string;
+}
+
+export function listProposals(circleId: string) {
+  return api<{ proposals: ProposalItem[] }>(`/api/circles/${circleId}/proposals?status=proposed`);
+}
+
+export function readEvidence(circleId: string, evidenceId: string) {
+  return api<{ proposals: number }>(`/api/circles/${circleId}/extract`, {
+    method: 'POST',
+    body: JSON.stringify({ evidenceId }),
+  });
+}
+
+export function acceptProposal(proposalId: string, body: { memberId: string; roundId: string; amountKobo: number }) {
+  return api<{ event: { id: string; hash: string } }>(`/api/proposals/${proposalId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ action: 'accept', ...body }),
+  });
+}
+
+export function rejectProposal(proposalId: string) {
+  return api<{ ok: boolean }>(`/api/proposals/${proposalId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ action: 'reject' }),
+  });
+}
+
+export interface MemberPageData {
+  circle: { id: string; name: string; contributionKobo: number; chainHead: string; chainLength: number };
+  member: { id: string; name: string; payoutPosition: number };
+  rounds: Array<{ id: string; idx: number; dueDate: string; beneficiaryMemberId: string }>;
+  waiting: Array<{
+    eventId: string;
+    amountKobo: number;
+    paidAt: string | null;
+    payerName: string;
+    roundIdx: number;
+    evidenceSha256: string | null;
+  }>;
+  myContributions: Array<{ eventId: string; amountKobo: number; roundIdx: number; status: 'pending' | 'confirmed' | 'disputed'; hash: string }>;
+  myTurn: { roundId: string; idx: number; dueDate: string; potKobo: number } | null;
+}
+
+export function getMemberPage() {
+  return api<MemberPageData>('/api/member/me');
+}
+
+export function confirmEvent(eventId: string, note?: string) {
+  return api<{ event: { id: string; hash: string } }>(`/api/events/${eventId}/confirm`, {
+    method: 'POST',
+    body: JSON.stringify(note ? { note } : {}),
+  });
+}
+
+export function disputeEvent(eventId: string, note: string) {
+  return api<{ event: { id: string; hash: string } }>(`/api/events/${eventId}/dispute`, {
+    method: 'POST',
+    body: JSON.stringify({ note }),
+  });
 }

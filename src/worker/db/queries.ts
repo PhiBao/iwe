@@ -107,6 +107,10 @@ export function listRounds(db: D1Database, circleId: string) {
   return db.prepare('SELECT * FROM rounds WHERE circle_id = ? ORDER BY idx').bind(circleId).all<RoundRow>();
 }
 
+export function getRound(db: D1Database, id: string) {
+  return db.prepare('SELECT * FROM rounds WHERE id = ?').bind(id).first<RoundRow>();
+}
+
 export function listEvents(db: D1Database, circleId: string) {
   return db.prepare('SELECT * FROM events WHERE circle_id = ? ORDER BY seq').bind(circleId).all<EventRow>();
 }

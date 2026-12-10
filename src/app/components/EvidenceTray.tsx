@@ -6,10 +6,14 @@ export function EvidenceTray({
   items,
   canDelete,
   onDelete,
+  onRead,
+  readBusy,
 }: {
   items: EvidenceItem[];
   canDelete: boolean;
   onDelete: (id: string) => void;
+  onRead?: (id: string) => void;
+  readBusy?: boolean;
 }) {
   if (items.length === 0) {
     return <p className="empty-note">No evidence yet. Paste the group chat or drop a receipt above.</p>;
@@ -31,6 +35,11 @@ export function EvidenceTray({
             <a className="text-link" href={`/api/evidence/${item.id}/file`} target="_blank" rel="noreferrer">
               View
             </a>
+          )}
+          {onRead && (
+            <button className="text-link" onClick={() => onRead(item.id)} disabled={readBusy}>
+              Read
+            </button>
           )}
           {canDelete && (
             <button className="icon-btn" aria-label="Delete evidence" onClick={() => onDelete(item.id)}>
