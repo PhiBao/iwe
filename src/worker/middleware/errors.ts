@@ -16,6 +16,7 @@ export function errorHandler(err: Error, c: Context) {
   if (err instanceof AppError) {
     return c.json({ error: { code: err.code, message: err.message } }, err.status);
   }
-  console.error(err);
+  // Never log request bodies, evidence or secrets - only the error identity.
+  console.error(`${err.name}: ${err.message}`);
   return c.json({ error: { code: 'internal', message: 'Something went wrong' } }, 500);
 }

@@ -2,12 +2,15 @@ import { Hono } from 'hono';
 import { createCircleSchema } from '@/shared/schemas';
 import { getCircle, listMembers, listRounds } from '../db/queries';
 import { AppError } from '../middleware/errors';
+import { enforceRateLimitKey } from '../middleware/rate-limit';
 import { requireCircleMember, type AppEnv } from '../middleware/scope';
 import { createCircle } from '../services/circles';
 import { getLedgerPage } from '../services/ledger';
 
 export const circles = new Hono<AppEnv>()
   .post('/', async (c) => {
+    const ip = c.req.header('cf-connecting-ip') ?? 'unknown';
+    await enforceRateLimitKey(c.env.DB, `ip:${ip}`, 20);
     const input = createCircleSchema.parse(await c.req.json());
     const created = await createCircle(c.env.DB, input);
     const origin = c.env.APP_BASE_URL || new URL(c.req.url).origin;

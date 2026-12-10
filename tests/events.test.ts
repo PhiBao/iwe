@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { canDecide, decisionActor } from '@/worker/services/member-view';
+import { assertAcceptableStatus } from '@/worker/services/entries';
 import type { ContributionPayload, PayoutPayload } from '@/shared/types';
 
 const contribution: ContributionPayload = {

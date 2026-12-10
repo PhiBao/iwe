@@ -2,6 +2,7 @@ import { getCookie, setCookie } from 'hono/cookie';
 import type { Context } from 'hono';
 import type { Session } from '@/shared/types';
 import { LIMITS } from '@/shared/constants';
+import { timingSafeEqual } from '../services/tokens';
 
 export const SESSION_COOKIE = 'iwe_session';
 
@@ -31,7 +32,7 @@ export async function readSession(secret: string, raw: string | undefined): Prom
   const exp = Number(expStr);
   if (!Number.isFinite(exp) || exp * 1000 < Date.now()) return null;
   const expected = await hmacHex(secret, `${circleId}.${role}.${memberId}.${exp}`);
-  if (expected !== sig) return null;
+  if (!timingSafeEqual(expected, sig)) return null;
   return { circleId, role, memberId: memberId === '-' ? undefined : memberId, exp };
 }
 

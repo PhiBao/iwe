@@ -69,6 +69,16 @@ export interface ManualEventInput {
   note?: string;
 }
 
+/** A receipt that did not complete can never become a contribution. */
+export function assertAcceptableStatus(transferStatus: string): void {
+  if (transferStatus === 'failed') {
+    throw new AppError(422, 'failed_receipt', 'This receipt says FAILED. It cannot count as paid.');
+  }
+  if (transferStatus === 'pending') {
+    throw new AppError(422, 'pending_receipt', 'This transfer is still pending. Wait for it to complete.');
+  }
+}
+
 export async function recordManualEvent(
   db: D1Database,
   session: Session,

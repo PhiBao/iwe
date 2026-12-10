@@ -14,6 +14,18 @@ import { publicRoutes } from './routes/public';
 
 const app = new Hono<AppEnv>();
 
+app.use('*', async (c, next) => {
+  await next();
+  c.header('x-content-type-options', 'nosniff');
+  c.header('x-frame-options', 'DENY');
+  c.header('referrer-policy', 'strict-origin-when-cross-origin');
+  c.header('permissions-policy', 'camera=(), microphone=(), geolocation=()');
+  c.header(
+    'content-security-policy',
+    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  );
+});
+
 app.use('/api/*', async (c, next) => {
   const session = await getSession(c, c.env.SESSION_SECRET);
   if (session) c.set('session', session);
