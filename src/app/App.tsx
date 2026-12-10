@@ -4,6 +4,7 @@ import Landing from './routes/Landing';
 import MemberView from './routes/MemberView';
 import Members from './routes/Members';
 import NewCircle from './routes/NewCircle';
+import NotFound from './routes/NotFound';
 import Statement from './routes/Statement';
 import Tray from './routes/Tray';
 import Verify from './routes/Verify';
@@ -20,6 +21,7 @@ export default function App() {
       <Route path="/c/:id/statement" element={<Statement />} />
       <Route path="/v/:id" element={<Verify />} />
       <Route path="/m/:token" element={<MemberView />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

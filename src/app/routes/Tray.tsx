@@ -109,7 +109,7 @@ export default function Tray() {
                       <option value="manual">Other</option>
                     </select>
                   </label>
-                  <div className="field">
+                  <label className="field">
                     <span className="field-label micro">Receipt image</span>
                     <input
                       ref={fileRef}
@@ -122,10 +122,10 @@ export default function Tray() {
                       }}
                     />
                     <span className="field-hint mono">PNG or JPEG · max 8 MB</span>
-                  </div>
+                  </label>
                 </div>
                 {(addText.isError || upload.isError) && (
-                  <p className="form-error mono">{((addText.error ?? upload.error) as Error).message}</p>
+                  <p className="form-error mono" role="alert">{((addText.error ?? upload.error) as Error).message}</p>
                 )}
                 <div className="form-actions">
                   <Stamp onClick={() => addText.mutate()} disabled={busy || text.trim().length === 0}>
@@ -137,8 +137,13 @@ export default function Tray() {
               <section className="sheet tray-panel">
                 <h2 className="tray-title double-rule">In the tray</h2>
                 {evidence.isLoading && <p className="empty-note mono">Loading…</p>}
-                {evidence.isError && <p className="form-error mono">{(evidence.error as Error).message}</p>}
-                {read.isError && <p className="form-error mono">{(read.error as Error).message}</p>}
+                {evidence.isError && <p className="form-error mono" role="alert">{(evidence.error as Error).message}</p>}
+                {read.isError && (
+                  <div className="inline-error" role="alert">
+                    <p className="form-error mono">{(read.error as Error).message}</p>
+                    <button className="text-link" onClick={() => read.mutate(read.variables as string)}>Try again</button>
+                  </div>
+                )}
                 {evidence.data && (
                   <EvidenceTray
                     items={evidence.data.evidence}
@@ -157,7 +162,7 @@ export default function Tray() {
                 <h2 className="serif page-title-sm">Read by the book, waiting for your stamp</h2>
               </header>
               {(accept.isError || reject.isError) && (
-                <p className="form-error mono">{((accept.error ?? reject.error) as Error).message}</p>
+                <p className="form-error mono" role="alert">{((accept.error ?? reject.error) as Error).message}</p>
               )}
               {proposals.data?.proposals.length === 0 && (
                 <p className="empty-note">

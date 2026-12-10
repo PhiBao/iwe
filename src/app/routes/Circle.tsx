@@ -56,7 +56,15 @@ export default function Circle() {
             <LedgerSheet rounds={ledger.data.rounds} entries={ledger.data.entries} />
           </>
         )}
-        {ledger.isError && <p className="form-error mono">{(ledger.error as Error).message}</p>}
+        {ledger.isLoading && state === 'ready' && (
+          <div className="skeleton-sheet" aria-hidden="true">
+            <div className="skeleton-line skeleton-line--short" />
+            <div className="skeleton-line" />
+            <div className="skeleton-line" />
+            <div className="skeleton-line skeleton-line--mid" />
+          </div>
+        )}
+        {ledger.isError && <p className="form-error mono" role="alert">{(ledger.error as Error).message}</p>}
       </main>
     </>
   );

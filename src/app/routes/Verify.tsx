@@ -93,6 +93,7 @@ export default function Verify() {
               <div className="verify-row verify-row--head mono">
                 <span>seq</span><span>type</span><span>when</span><span>who</span><span>amount</span><span>status</span><span>hash</span>
               </div>
+              {page.data.events.length === 0 && <p className="empty-note">No entries have been sealed yet.</p>}
               {page.data.events.map((e) => (
                 <div className="verify-row mono" key={e.seq}>
                   <span>{e.seq}</span>
