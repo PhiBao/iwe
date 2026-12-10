@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { formatNaira, parseNaira } from '@/shared/money';
 import { formatDateLagos } from '@/shared/dates';
+import { ANOMALY_LABELS } from '@/shared/constants';
 import type { ProposalItem } from '../lib/api';
 import { Stamp } from './Stamp';
 
@@ -45,7 +46,9 @@ export function ProposalCard({
       </dl>
 
       {proposal.anomalies.length > 0 && (
-        <p className="proposal-flags mono">{proposal.anomalies.join(' · ')}</p>
+        <p className="proposal-flags mono">
+          {proposal.anomalies.map((a) => ANOMALY_LABELS[a] ?? a).join(' · ')}
+        </p>
       )}
 
       {badStatus ? (

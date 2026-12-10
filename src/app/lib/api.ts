@@ -90,6 +90,7 @@ export interface LedgerRound {
   paidMemberIds: string[];
   pendingMemberIds: string[];
   settled: boolean;
+  collectedKobo: number;
 }
 
 export interface LedgerEntry {
@@ -209,9 +210,10 @@ export interface MemberPageData {
     payerName: string;
     roundIdx: number;
     evidenceSha256: string | null;
+    evidenceId: string | null;
   }>;
   myContributions: Array<{ eventId: string; amountKobo: number; roundIdx: number; status: 'pending' | 'confirmed' | 'disputed'; hash: string }>;
-  myTurn: { roundId: string; idx: number; dueDate: string; potKobo: number } | null;
+  myTurn: { roundId: string; idx: number; dueDate: string; potKobo: number; collectedKobo: number } | null;
 }
 
 export function getMemberPage() {
@@ -229,5 +231,34 @@ export function disputeEvent(eventId: string, note: string) {
   return api<{ event: { id: string; hash: string } }>(`/api/events/${eventId}/dispute`, {
     method: 'POST',
     body: JSON.stringify({ note }),
+  });
+}
+
+export interface DemoSession {
+  circleId: string;
+  memberName: string;
+  memberLink: string;
+  roundIdx: number | null;
+}
+
+export function openDemoSession() {
+  return api<DemoSession>('/api/demo/session', { method: 'POST' });
+}
+
+export function addMember(circleId: string, body: { name: string; phone?: string }) {
+  return api<{ member: { id: string; name: string; payoutPosition: number }; link: string }>(`/api/circles/${circleId}/members`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function regenerateInvite(memberId: string) {
+  return api<{ link: string; memberId: string; name: string }>(`/api/members/${memberId}/invite`, { method: 'POST' });
+}
+
+export function recordPayout(roundId: string, body: { amountKobo?: number; note?: string } = {}) {
+  return api<{ event: { id: string; hash: string } }>(`/api/rounds/${roundId}/payout`, {
+    method: 'POST',
+    body: JSON.stringify(body),
   });
 }

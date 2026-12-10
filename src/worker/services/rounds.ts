@@ -70,7 +70,7 @@ export interface RoundProgress {
 export function deriveRoundProgress(
   events: Array<{ id: string; type: string; payload: EventPayload }>,
   members: Pick<Member, 'id'>[],
-  rounds: Pick<Round, 'id' | 'beneficiaryMemberId'>[],
+  rounds: Array<Pick<Round, 'id' | 'beneficiaryMemberId'> & { expectedMembers?: number }>,
   contributionKobo: number,
 ): RoundProgress[] {
   const confirmedRefs = new Set(
@@ -80,6 +80,7 @@ export function deriveRoundProgress(
     events.filter((e) => e.type === 'dispute').map((e) => (e.payload as { refEventId: string }).refEventId),
   );
   return rounds.map((r) => {
+    const expected = r.expectedMembers && r.expectedMembers > 0 ? r.expectedMembers : members.length;
     const contributions = events.filter(
       (e) => e.type === 'contribution' && (e.payload as { roundId?: string }).roundId === r.id,
     );
@@ -90,8 +91,8 @@ export function deriveRoundProgress(
       paidMemberIds,
       pendingMemberIds: members.map((m) => m.id).filter((id) => !paidMemberIds.includes(id)),
       confirmedKobo: confirmed.reduce((sum, e) => sum + ((e.payload as { amountKobo?: number }).amountKobo ?? 0), 0),
-      potKobo: contributionKobo * members.length,
-      settled: paidMemberIds.length === members.length,
+      potKobo: contributionKobo * expected,
+      settled: paidMemberIds.length >= expected,
     };
   });
 }

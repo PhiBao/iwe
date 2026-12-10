@@ -18,9 +18,12 @@ export default function Landing() {
               Iwe reads your transfer receipts, gets both sides to confirm every entry, and seals the record.
               No money passes through us.
             </p>
+            <p className="hero-diff mono">
+              Other ajo apps ask you to type the book. Iwe reads the evidence - and the receiver confirms it.
+            </p>
             <div className="hero-actions">
-              <Link to="/v/demo" className="stamp-btn stamp-btn--stamp stamp-anchor">See the demo book</Link>
-              <Link to="/new" className="text-link">Start your circle →</Link>
+              <Link to="/demo" className="stamp-btn stamp-btn--stamp stamp-anchor">Open the live demo</Link>
+              <Link to="/v/demo" className="text-link">See the public record →</Link>
             </div>
             <p className="hero-note mono">Zura Hack: Beta Edition · Fintech &amp; payments</p>
           </div>

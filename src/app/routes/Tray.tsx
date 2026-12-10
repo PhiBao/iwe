@@ -132,6 +132,9 @@ export default function Tray() {
                     {addText.isPending ? 'Adding…' : 'Add evidence'}
                   </Stamp>
                 </div>
+                <p className="field-hint mono privacy-note">
+                  Stays in your book · account numbers are masked before the AI reads them · you can delete evidence any time.
+                </p>
               </section>
 
               <section className="sheet tray-panel">

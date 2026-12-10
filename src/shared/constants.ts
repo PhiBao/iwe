@@ -18,3 +18,15 @@ export const EVENT_LABELS: Record<string, string> = {
   confirm: 'Confirmed',
   dispute: 'Disputed',
 };
+
+export const ANOMALY_LABELS: Record<string, string> = {
+  failed_status: 'Receipt says FAILED',
+  pending_status: 'Transfer pending',
+  no_amount: 'No amount found',
+  partial_payment: 'Part payment',
+  amount_over: 'More than expected',
+  no_member: 'No member match',
+  no_round: 'No round match',
+  duplicate_reference: 'Reference already used',
+  duplicate_evidence: 'Receipt already used',
+};

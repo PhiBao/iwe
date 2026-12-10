@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useParams } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { formatDateLagos } from '@/shared/dates';
 import { formatNaira } from '@/shared/money';
-import { getLedger, listProposals } from '../lib/api';
+import { getLedger, listProposals, type DemoSession } from '../lib/api';
 import { useAdminBootstrap } from '../lib/session';
 import { LedgerSheet } from '../components/LedgerSheet';
 import { Nav, CircleTabs } from '../components/Nav';
@@ -10,10 +11,20 @@ import { Seal } from '../components/Seal';
 
 export default function Circle() {
   const { id = '' } = useParams();
+  const location = useLocation();
   const { state, error } = useAdminBootstrap(id);
   const enabled = state === 'ready';
   const ledger = useQuery({ queryKey: ['ledger', id], queryFn: () => getLedger(id), enabled });
   const proposals = useQuery({ queryKey: ['proposals', id], queryFn: () => listProposals(id), enabled });
+  const [showTour, setShowTour] = useState(new URLSearchParams(location.search).get('tour') === '1');
+
+  const demo = useMemo<DemoSession | null>(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('iwe:demo') ?? 'null') as DemoSession | null;
+    } catch {
+      return null;
+    }
+  }, []);
 
   const c = ledger.data?.circle;
   const waiting = proposals.data?.proposals.length ?? 0;
@@ -45,6 +56,33 @@ export default function Circle() {
             </header>
 
             <CircleTabs circleId={id} />
+
+            {showTour && (
+              <aside className="tour-strip">
+                <div className="tour-head">
+                  <span className="micro">Judge tour · 4 steps</span>
+                  <button className="text-link" onClick={() => setShowTour(false)}>Dismiss</button>
+                </div>
+                <ol className="tour-steps">
+                  <li>
+                    <Link to={`/c/${id}/tray`} className="tour-step-title">1 · Read the evidence</Link>
+                    <span>Paste the demo chat in the tray, press Read.</span>
+                  </li>
+                  <li>
+                    <Link to={`/c/${id}/tray`} className="tour-step-title">2 · Stamp an entry</Link>
+                    <span>Confirm a matched payment - it enters the chain.</span>
+                  </li>
+                  <li>
+                    {demo?.memberLink ? <Link to={demo.memberLink} className="tour-step-title">3 · Both sides</Link> : <span className="tour-step-title">3 · Both sides</span>}
+                    <span>{demo?.memberName ?? 'The receiver'} confirms what actually arrived.</span>
+                  </li>
+                  <li>
+                    <Link to={`/v/${id}`} className="tour-step-title">4 · Verify the seal</Link>
+                    <span>Download the proof and run the offline verifier.</span>
+                  </li>
+                </ol>
+              </aside>
+            )}
 
             {waiting > 0 && (
               <Link to={`/c/${id}/tray`} className="needs-you">

@@ -37,6 +37,7 @@ export interface RoundRow {
   due_date: string;
   beneficiary_member_id: string;
   status: 'open' | 'settled';
+  expected_members: number;
 }
 
 export interface EvidenceRow {

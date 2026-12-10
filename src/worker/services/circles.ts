@@ -66,8 +66,8 @@ export async function createCircle(db: D1Database, input: CreateCircleInput): Pr
     ),
     ...roundPlans.map((r) =>
       db
-        .prepare(`INSERT INTO rounds (id, circle_id, idx, due_date, beneficiary_member_id, status) VALUES (?, ?, ?, ?, ?, 'open')`)
-        .bind(ulid(), circleId, r.idx, r.dueDate, r.beneficiaryMemberId),
+        .prepare(`INSERT INTO rounds (id, circle_id, idx, due_date, beneficiary_member_id, status, expected_members) VALUES (?, ?, ?, ?, ?, 'open', ?)`)
+        .bind(ulid(), circleId, r.idx, r.dueDate, r.beneficiaryMemberId, members.length),
     ),
   ];
   await db.batch(statements);

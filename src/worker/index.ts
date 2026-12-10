@@ -4,11 +4,13 @@ import { getSession } from './middleware/session';
 import type { AppEnv } from './middleware/scope';
 import { auth } from './routes/auth';
 import { circles } from './routes/circles';
+import { demo } from './routes/demo';
 import { dev } from './routes/dev';
 import { circleEvidence, evidence } from './routes/evidence';
 import { events } from './routes/events';
 import { extraction } from './routes/extract';
 import { health } from './routes/health';
+import { circleMembers, members, roundActions } from './routes/members';
 import { proposals } from './routes/proposals';
 import { publicRoutes } from './routes/public';
 
@@ -42,6 +44,10 @@ app.route('/api', proposals);
 app.route('/api', events);
 app.route('/api/public', publicRoutes);
 app.route('/api/dev', dev);
+app.route('/api/demo', demo);
+app.route('/api/circles', circleMembers);
+app.route('/api/members', members);
+app.route('/api/rounds', roundActions);
 
 app.notFound((c) => {
   const url = new URL(c.req.url);

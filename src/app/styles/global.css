@@ -1144,3 +1144,83 @@ svg {
     bottom: -40px;
   }
 }
+
+/* ---- judge tour ---- */
+.tour-strip {
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--stamp);
+  background: var(--paper-raised);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.tour-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.tour-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.tour-steps li {
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-small);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+.tour-step-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.tour-steps span:last-child {
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (max-width: 860px) {
+  .tour-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- members ---- */
+.invite-slip {
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-left: 3px solid var(--brass);
+}
+.member-card-action {
+  margin-top: var(--space-3);
+  font-size: 11px;
+}
+.add-member-sheet {
+  max-width: 640px;
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+}
+.ledger-more {
+  display: inline-block;
+  margin: var(--space-4) 0;
+}
+.privacy-note {
+  margin-top: var(--space-4);
+  max-width: 52ch;
+}
+.turn-collected {
+  margin-top: var(--space-2);
+  color: var(--leaf);
+}
+.hero-diff {
+  margin-top: var(--space-4);
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 52ch;
+}

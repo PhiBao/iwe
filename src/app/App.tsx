@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Circle from './routes/Circle';
+import Demo from './routes/Demo';
 import Landing from './routes/Landing';
 import MemberView from './routes/MemberView';
 import Members from './routes/Members';
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/demo" element={<Demo />} />
       <Route path="/new" element={<NewCircle />} />
       <Route path="/c/:id" element={<Circle />} />
       <Route path="/c/:id/tray" element={<Tray />} />

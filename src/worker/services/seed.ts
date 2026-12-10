@@ -90,6 +90,22 @@ export async function seedDemo(db: D1Database): Promise<SeedResult> {
     });
   }
 
+  // The current round is in progress: contributions pending the beneficiary's confirmation.
+  const currentRound = rounds[3];
+  if (currentRound) {
+    for (const member of [members[1], members[2], members[4]]) {
+      if (!member) continue;
+      await appendEvent(db, created.circleId, 'contribution', {
+        memberId: member.id,
+        roundId: currentRound.id,
+        amountKobo: CONTRIBUTION,
+        paidAt: '2026-12-09T10:00:00.000Z',
+        evidenceSha256: evidenceSha,
+        note: 'Demo data',
+      });
+    }
+  }
+
   const nextRound = rounds[3]!;
   const proposalRows = [
     { member: members[1]!, status: 'successful', amount: CONTRIBUTION, quote: '[10/12/2026] Tunde: I don send 20k for December' },

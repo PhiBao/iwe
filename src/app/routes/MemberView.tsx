@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { formatNaira } from '@/shared/money';
 import { formatDateLagos } from '@/shared/dates';
-import { confirmEvent, disputeEvent, getMemberPage } from '../lib/api';
+import { confirmEvent, disputeEvent, getMemberPage, recordPayout } from '../lib/api';
 import { useMemberBootstrap } from '../lib/session';
 import { Stamp } from '../components/Stamp';
 
@@ -24,6 +24,7 @@ export default function MemberView() {
       invalidate();
     },
   });
+  const payout = useMutation({ mutationFn: (roundId: string) => recordPayout(roundId), onSuccess: invalidate });
 
   return (
     <main className="shell member-page">
@@ -49,6 +50,16 @@ export default function MemberView() {
                 Round {page.data.myTurn.idx} · {formatDateLagos(page.data.myTurn.dueDate)}
               </p>
               <p className="mono turn-pot">{formatNaira(page.data.myTurn.potKobo)} pot</p>
+              {page.data.myTurn.collectedKobo > 0 ? (
+                <p className="mono turn-collected">Recorded as collected · {formatNaira(page.data.myTurn.collectedKobo)}</p>
+              ) : (
+                <div className="proposal-actions">
+                  <Stamp onClick={() => payout.mutate(page.data!.myTurn!.roundId)} disabled={payout.isPending}>
+                    {payout.isPending ? 'Recording…' : 'I collected the pot'}
+                  </Stamp>
+                </div>
+              )}
+              {payout.isError && <p className="form-error mono" role="alert">{(payout.error as Error).message}</p>}
             </section>
           )}
 
@@ -62,6 +73,11 @@ export default function MemberView() {
                   {w.paidAt ? ` on ${formatDateLagos(w.paidAt)}` : ''} · round {w.roundIdx}
                 </p>
                 {w.evidenceSha256 && <p className="mono evidence-meta">evidence sha {w.evidenceSha256.slice(0, 12)}</p>}
+                {w.evidenceId && (
+                  <a className="text-link" href={`/api/evidence/${w.evidenceId}/file`} target="_blank" rel="noreferrer">
+                    View receipt
+                  </a>
+                )}
                 {confirm.isError && <p className="form-error mono">{(confirm.error as Error).message}</p>}
                 {dispute.isError && <p className="form-error mono">{(dispute.error as Error).message}</p>}
                 {disputing === w.eventId ? (

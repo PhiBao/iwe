@@ -81,9 +81,15 @@ export async function getLedgerPage(db: D1Database, circleId: string) {
   const progress = deriveRoundProgress(
     parsed,
     members,
-    rounds.map((r) => ({ id: r.id, beneficiaryMemberId: r.beneficiary_member_id })),
+    rounds.map((r) => ({ id: r.id, beneficiaryMemberId: r.beneficiary_member_id, expectedMembers: r.expected_members })),
     circle.contribution_kobo,
   );
+  const payoutsByRound = new Map<string, number>();
+  for (const e of parsed) {
+    if (e.type !== 'payout') continue;
+    const p = e.payload as { roundId?: string; amountKobo?: number };
+    if (p.roundId) payoutsByRound.set(p.roundId, (payoutsByRound.get(p.roundId) ?? 0) + (p.amountKobo ?? 0));
+  }
   return {
     circle: {
       id: circle.id,
@@ -107,6 +113,7 @@ export async function getLedgerPage(db: D1Database, circleId: string) {
       paidMemberIds: progress[i]?.paidMemberIds ?? [],
       pendingMemberIds: progress[i]?.pendingMemberIds ?? [],
       settled: progress[i]?.settled ?? false,
+      collectedKobo: payoutsByRound.get(r.id) ?? 0,
     })),
     entries,
     chain: { head: circle.chain_head, length: circle.chain_length, valid: chain.valid, brokenAt: chain.brokenAt },

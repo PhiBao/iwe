@@ -32,6 +32,12 @@ export const proposalPatchSchema = z.object({
 export const confirmSchema = z.object({ note: z.string().trim().max(500).optional() });
 export const disputeSchema = z.object({ note: z.string().trim().min(3).max(500) });
 
+export const payoutSchema = z.object({
+  amountKobo: z.number().int().positive().max(100_000_000).optional(),
+  paidAt: z.string().optional(),
+  note: z.string().trim().max(500).optional(),
+});
+
 export const manualEventSchema = z.object({
   type: z.enum(['contribution', 'payout', 'adjustment']),
   memberId: z.string().optional(),
