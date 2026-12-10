@@ -2,18 +2,18 @@
 
 **The ajo book that can't be quietly edited.** Iwe reads your transfer receipts and group chat, gets both sides to confirm every entry, and seals the record in a hash chain anyone can verify - without ever holding a naira.
 
-**Live app:** _set at deploy_ · **Track:** Fintech and payments · **Built at Zura Hack: Beta Edition (7-20 Dec 2026)**
+**Live app:** https://iwe.kiter0211.workers.dev · **Track:** Fintech and payments · **Built at Zura Hack: Beta Edition (7-20 Dec 2026)**
 
 ## Try it in 60 seconds
 
-1. Open the demo book's public record: **`/v/demo`** - see entries, stamps and the chain seal.
-2. Open the demo book: **`/c/<demo-id>?admin=<token>`** (owner link) and paste the demo chat in **Tray** → **Read**.
-3. Confirm a proposal, then open a member link and confirm receipt - the book updates and the seal grows.
+1. Open the demo book's public record: **https://iwe.kiter0211.workers.dev/v/demo** - entries, stamps and the chain seal, no login.
+2. Open the demo book: **https://iwe.kiter0211.workers.dev/c/01M9GCVSTGTYS78PS974V4P79T?admin=n4ZCNVPmRJqyyU1hNrPnQAbaSu0WHrfysl7A-_6yfB0** → **Tray** → paste the demo chat → **Read**. (Resettable demo; anyone with the link can edit it.)
+3. Confirm a proposal, then open Amina's member page **https://iwe.kiter0211.workers.dev/m/Kz3yHEJprnxKImOAmv6PPB-x77UMHVF_xBj3aT-Ju_4** and confirm receipt - the book updates and the seal grows.
 
 ## Proof you can check without trusting us
 
-- **Public verify page:** `/v/demo` (no login) - recomputes the chain on every load.
-- **Proof JSON:** `/api/public/circles/demo/proof` - every event with its canonical payload, previous hash and hash.
+- **Public verify page:** https://iwe.kiter0211.workers.dev/v/demo (no login) - recomputes the chain on every load.
+- **Proof JSON:** https://iwe.kiter0211.workers.dev/api/public/circles/demo/proof - every event with its canonical payload, previous hash and hash.
 - **Offline verifier:** [`scripts/verify.mjs`](scripts/verify.mjs) - `node scripts/verify.mjs proof.json` prints `OK n entries` or `BROKEN at seq n`.
 - **Tamper test:** changing one stored amount makes the public page show `Broken at 1` and the verifier exit 1 (done during the build).
 
@@ -96,7 +96,7 @@ Environment variables: `LLM_BASE_URL`, `LLM_TEXT_MODEL`, `LLM_VISION_MODEL`, `AP
 
 ## Demo
 
-- Deployed app: _set at deploy_
+- Deployed app: https://iwe.kiter0211.workers.dev
 - Demo flow: open the demo book → Tray → paste the demo chat → Read → inspect a failed receipt (refused) → accept a good one → open a member link → confirm receipt → verify page → download proof → run the verifier.
 - Required setup: none for the public verify page; the seeded owner/member links for the interactive demo.
 - Try first: the failed receipt. It is the honest core - the book refuses money it cannot see arrive.

@@ -43,7 +43,14 @@ app.route('/api', events);
 app.route('/api/public', publicRoutes);
 app.route('/api/dev', dev);
 
-app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Route not found' } }, 404));
+app.notFound((c) => {
+  const url = new URL(c.req.url);
+  const wantsHtml = (c.req.header('accept') ?? '').includes('text/html');
+  if (!url.pathname.startsWith('/api') && wantsHtml) {
+    return c.env.ASSETS.fetch(new Request(new URL('/', c.req.url).toString(), c.req.raw));
+  }
+  return c.json({ error: { code: 'not_found', message: 'Route not found' } }, 404);
+});
 app.onError(errorHandler);
 
 export default app;

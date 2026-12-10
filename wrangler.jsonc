@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "iwe-db",
-      "database_id": "local-dev-placeholder",
+      "database_id": "2b6f54a2-ca03-4c66-947a-9d0d01543734",
       "migrations_dir": "migrations"
     }
   ],
