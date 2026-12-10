@@ -72,6 +72,64 @@ export function getCircle(circleId: string) {
   return api<CircleResponse>(`/api/circles/${circleId}`);
 }
 
+export interface MemberSummary {
+  id: string;
+  name: string;
+  payoutPosition: number;
+  joinedAt: string | null;
+}
+
+export interface LedgerRound {
+  id: string;
+  idx: number;
+  dueDate: string;
+  beneficiaryMemberId: string;
+  beneficiaryName: string;
+  potKobo: number;
+  confirmedKobo: number;
+  paidMemberIds: string[];
+  pendingMemberIds: string[];
+  settled: boolean;
+}
+
+export interface LedgerEntry {
+  id: string;
+  seq: number;
+  type: string;
+  hash: string;
+  createdAt: string;
+  memberId: string | null;
+  memberName: string | null;
+  roundId: string | null;
+  roundIdx: number | null;
+  amountKobo: number | null;
+  paidAt: string | null;
+  status: 'pending' | 'confirmed' | 'disputed' | 'recorded';
+  evidenceSha256: string | null;
+  note: string | null;
+}
+
+export interface LedgerPage {
+  circle: {
+    id: string;
+    name: string;
+    contributionKobo: number;
+    frequency: 'weekly' | 'monthly';
+    startDate: string;
+    chainHead: string;
+    chainLength: number;
+    isDemo: boolean;
+  };
+  members: MemberSummary[];
+  rounds: LedgerRound[];
+  entries: LedgerEntry[];
+  chain: { head: string; length: number; valid: boolean; brokenAt: number | null };
+}
+
+export function getLedger(circleId: string) {
+  return api<LedgerPage>(`/api/circles/${circleId}/ledger`);
+}
+
 export function listEvidence(circleId: string) {
   return api<{ evidence: EvidenceItem[] }>(`/api/circles/${circleId}/evidence`);
 }

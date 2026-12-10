@@ -4,6 +4,7 @@ import { getCircle, listMembers, listRounds } from '../db/queries';
 import { AppError } from '../middleware/errors';
 import { requireCircleMember, type AppEnv } from '../middleware/scope';
 import { createCircle } from '../services/circles';
+import { getLedgerPage } from '../services/ledger';
 
 export const circles = new Hono<AppEnv>()
   .post('/', async (c) => {
@@ -19,8 +20,7 @@ export const circles = new Hono<AppEnv>()
       201,
     );
   })
-  .get('/:id', requireCircleMember, async (c) => {
-    const circle = await getCircle(c.env.DB, c.req.param('id'));
+  .get('/:id', requireCircleMember, async (c) => {    const circle = await getCircle(c.env.DB, c.req.param('id'));
     if (!circle) throw new AppError(404, 'not_found', 'Book not found');
     const members = await listMembers(c.env.DB, circle.id);
     const rounds = await listRounds(c.env.DB, circle.id);
@@ -52,4 +52,7 @@ export const circles = new Hono<AppEnv>()
         status: r.status,
       })),
     });
+  })
+  .get('/:id/ledger', requireCircleMember, async (c) => {
+    return c.json(await getLedgerPage(c.env.DB, c.req.param('id')));
   });
