@@ -4,6 +4,7 @@ import { getSession } from './middleware/session';
 import type { AppEnv } from './middleware/scope';
 import { auth } from './routes/auth';
 import { circles } from './routes/circles';
+import { dev } from './routes/dev';
 import { circleEvidence, evidence } from './routes/evidence';
 import { events } from './routes/events';
 import { extraction } from './routes/extract';
@@ -28,6 +29,7 @@ app.route('/api/evidence', evidence);
 app.route('/api', proposals);
 app.route('/api', events);
 app.route('/api/public', publicRoutes);
+app.route('/api/dev', dev);
 
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Route not found' } }, 404));
 app.onError(errorHandler);

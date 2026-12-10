@@ -9,4 +9,5 @@ export interface Env {
   LLM_TEXT_MODEL?: string;
   LLM_VISION_MODEL?: string;
   APP_BASE_URL?: string;
+  SEED_TOKEN?: string;
 }
