@@ -18,12 +18,7 @@ export async function acceptProposal(
   const proposal = await getProposal(db, proposalId);
   if (!proposal || proposal.circle_id !== session.circleId) throw new AppError(404, 'not_found', 'Proposal not found');
   if (proposal.status !== 'proposed') throw new AppError(409, 'already_reviewed', 'This proposal was already reviewed');
-  if (proposal.transfer_status === 'failed') {
-    throw new AppError(422, 'failed_receipt', 'This receipt says FAILED. It cannot count as paid.');
-  }
-  if (proposal.transfer_status === 'pending') {
-    throw new AppError(422, 'pending_receipt', 'This transfer is still pending. Wait for it to complete.');
-  }
+  assertAcceptableStatus(proposal.transfer_status);
 
   const memberId = overrides.memberId ?? proposal.matched_member_id;
   const roundId = overrides.roundId ?? proposal.matched_round_id;

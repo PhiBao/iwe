@@ -36,3 +36,15 @@ describe('two-sided decisions', () => {
     expect(canDecide({ role: 'admin', circleId: 'C1', exp: 0 }, 'M1')).toBe(true);
   });
 });
+
+describe('receipt status gate', () => {
+  it('refuses a failed receipt', () => {
+    expect(() => assertAcceptableStatus('failed')).toThrowError(/FAILED/);
+  });
+  it('refuses a pending receipt', () => {
+    expect(() => assertAcceptableStatus('pending')).toThrowError(/pending/);
+  });
+  it('allows a successful receipt', () => {
+    expect(() => assertAcceptableStatus('successful')).not.toThrow();
+  });
+});
