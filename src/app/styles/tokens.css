@@ -1,0 +1,50 @@
+:root {
+  --paper: #f6f1e6;
+  --paper-raised: #fbf7ee;
+  --paper-shade: #ede5d3;
+  --ink: #152019;
+  --ink-soft: #3c4a41;
+  --muted: #6e7469;
+  --line: rgba(21, 32, 25, 0.14);
+  --line-strong: rgba(21, 32, 25, 0.3);
+  --stamp: #c6402a;
+  --stamp-ink: #fbf7ee;
+  --brass: #a97b24;
+  --leaf: #2f6b4f;
+  --oxblood: #7a1f1f;
+  --amber: #b26b00;
+  --focus: #1e5aa8;
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-display-xl: 4.5rem;
+  --text-display-l: 3.5rem;
+  --text-display-m: 2.5rem;
+  --text-title: 1.75rem;
+  --text-heading: 1.25rem;
+  --text-body-l: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --radius: 2px;
+  --radius-input: 4px;
+
+  --shadow-paper: 0 1px 0 rgba(21, 32, 25, 0.06);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+}
