@@ -6,9 +6,9 @@
 
 ## Try it in 60 seconds
 
-1. Open the demo book's public record: **https://iwe.kiter0211.workers.dev/v/demo** - entries, stamps and the chain seal, no login.
-2. Open the demo book: **https://iwe.kiter0211.workers.dev/c/01M9GCVSTGTYS78PS974V4P79T?admin=n4ZCNVPmRJqyyU1hNrPnQAbaSu0WHrfysl7A-_6yfB0** → **Tray** → paste the demo chat → **Read**. (Resettable demo; anyone with the link can edit it.)
-3. Confirm a proposal, then open Amina's member page **https://iwe.kiter0211.workers.dev/m/Kz3yHEJprnxKImOAmv6PPB-x77UMHVF_xBj3aT-Ju_4** and confirm receipt - the book updates and the seal grows.
+1. Open the live demo: **https://iwe.kiter0211.workers.dev/demo** - it opens the labeled demo book with a 4-step judge tour.
+2. In **Tray**, paste the demo chat and press **Read**; stamp a matched payment. A receipt that says FAILED is refused on purpose.
+3. Follow tour step 3 to the member page (the round's beneficiary) and confirm what arrived. Then open the public record **https://iwe.kiter0211.workers.dev/v/demo** and run the verifier on the downloaded proof.
 
 ## Proof you can check without trusting us
 
