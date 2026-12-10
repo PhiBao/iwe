@@ -3,6 +3,7 @@ import { health } from './routes/health';
 
 export interface Env {
   ASSETS: Fetcher;
+  DB: D1Database;
 }
 
 const app = new Hono<{ Bindings: Env }>();
