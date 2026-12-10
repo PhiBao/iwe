@@ -39,6 +39,7 @@ export default function Circle() {
                   {formatNaira(c?.contributionKobo ?? 0)} · {c?.frequency} · {ledger.data.members.length} members · started{' '}
                   {formatDateLagos(c?.startDate)}
                 </p>
+                <Link to={`/c/${id}/statement`} className="text-link statement-link">Printable statement</Link>
               </div>
               <Seal valid={ledger.data.chain.valid} length={ledger.data.chain.length} brokenAt={ledger.data.chain.brokenAt} />
             </header>
