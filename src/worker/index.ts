@@ -1,20 +1,22 @@
 import { Hono } from 'hono';
+import { errorHandler } from './middleware/errors';
+import { getSession } from './middleware/session';
+import type { AppEnv } from './middleware/scope';
+import { auth } from './routes/auth';
 import { health } from './routes/health';
 
-export interface Env {
-  ASSETS: Fetcher;
-  DB: D1Database;
-}
+const app = new Hono<AppEnv>();
 
-const app = new Hono<{ Bindings: Env }>();
+app.use('/api/*', async (c, next) => {
+  const session = await getSession(c, c.env.SESSION_SECRET);
+  if (session) c.set('session', session);
+  await next();
+});
 
 app.route('/api/health', health);
+app.route('/api/auth', auth);
 
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Route not found' } }, 404));
-
-app.onError((err, c) => {
-  console.error(err);
-  return c.json({ error: { code: 'internal', message: 'Something went wrong' } }, 500);
-});
+app.onError(errorHandler);
 
 export default app;
