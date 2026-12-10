@@ -31,7 +31,19 @@ export default function MemberView() {
       <p className="micro">
         <Link to="/" className="plain-link">Iwe</Link> · your page
       </p>
-      {state === 'error' && <p className="form-error mono">{error}</p>}
+      {state === 'error' && (
+        <div className="sheet link-error">
+          <p className="micro">Link problem</p>
+          <h2 className="serif">This link is not valid.</h2>
+          <p className="link-error-text">
+            {error} It may have expired, or a newer invite link replaced it.
+          </p>
+          <div className="hero-actions">
+            <Link to="/demo" className="stamp-btn stamp-btn--stamp stamp-anchor">Open the demo</Link>
+            <Link to="/" className="text-link">Home</Link>
+          </div>
+        </div>
+      )}
       {state === 'working' && <p className="empty-note mono">Opening your page…</p>}
 
       {page.data && (
@@ -65,7 +77,7 @@ export default function MemberView() {
 
           <section className="member-section">
             <h2 className="tray-title double-rule">Waiting for you</h2>
-            {page.data.waiting.length === 0 && <p className="empty-note">Nothing needs you right now.</p>}
+            {page.data.waiting.length === 0 && <p className="empty-note">No wahala - nothing needs you right now.</p>}
             {page.data.waiting.map((w) => (
               <article key={w.eventId} className="sheet confirm-card">
                 <p className="confirm-line">

@@ -108,6 +108,8 @@ export interface LedgerEntry {
   status: 'pending' | 'confirmed' | 'disputed' | 'recorded';
   evidenceSha256: string | null;
   note: string | null;
+  decidedByMemberName: string | null;
+  decidedAt: string | null;
 }
 
 export interface LedgerPage {

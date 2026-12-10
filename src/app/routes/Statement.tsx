@@ -50,6 +50,7 @@ export default function Statement() {
                 <th>type</th>
                 <th>amount</th>
                 <th>status</th>
+                <th>confirmed by</th>
                 <th>hash</th>
               </tr>
             </thead>
@@ -63,6 +64,11 @@ export default function Statement() {
                   <td className="mono">{e.type}</td>
                   <td className="mono amount">{e.amountKobo !== null ? formatNaira(e.amountKobo) : '—'}</td>
                   <td className="mono">{e.status}</td>
+                  <td className="mono">
+                    {e.decidedByMemberName
+                      ? `${e.decidedByMemberName} · ${e.decidedAt ? formatDateLagos(e.decidedAt) : ''}`
+                      : '—'}
+                  </td>
                   <td className="mono hash">{e.hash.slice(0, 12)}</td>
                 </tr>
               ))}

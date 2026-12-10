@@ -35,7 +35,17 @@ export default function Circle() {
         <Link to="/new" className="text-link">New book</Link>
       </Nav>
       <main className="shell page">
-        {state === 'error' && <p className="form-error mono">{error}</p>}
+        {state === 'error' && (
+          <div className="sheet link-error">
+            <p className="micro">Link problem</p>
+            <h2 className="serif">This link is not valid.</h2>
+            <p className="link-error-text">{error} It may have expired, or a newer invite link replaced it.</p>
+            <div className="hero-actions">
+              <Link to="/demo" className="stamp-btn stamp-btn--stamp stamp-anchor">Open the demo</Link>
+              <Link to="/" className="text-link">Home</Link>
+            </div>
+          </div>
+        )}
         {state === 'working' && <p className="empty-note mono">Opening your book…</p>}
 
         {ledger.data && (
@@ -92,6 +102,7 @@ export default function Circle() {
             )}
 
             <LedgerSheet rounds={ledger.data.rounds} entries={ledger.data.entries} />
+            <p className="micro book-foot">No money passes through Iwe · receiver-confirmed entries · sealed chain</p>
           </>
         )}
         {ledger.isLoading && state === 'ready' && (

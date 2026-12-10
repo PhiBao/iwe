@@ -19,6 +19,8 @@ export interface LedgerEntry {
   status: 'pending' | 'confirmed' | 'disputed' | 'recorded';
   evidenceSha256: string | null;
   note: string | null;
+  decidedByMemberName: string | null;
+  decidedAt: string | null;
 }
 
 export async function getLedgerPage(db: D1Database, circleId: string) {
@@ -38,11 +40,11 @@ export async function getLedgerPage(db: D1Database, circleId: string) {
     createdAt: e.created_at,
   }));
 
-  const decisions = new Map<string, { type: string; note?: string; memberId: string }>();
+  const decisions = new Map<string, { type: string; note?: string; memberId: string; createdAt: string }>();
   for (const e of parsed) {
     if (e.type === 'confirm' || e.type === 'dispute') {
       const p = e.payload as { refEventId: string; memberId: string; note?: string };
-      decisions.set(p.refEventId, { type: e.type, note: p.note, memberId: p.memberId });
+      decisions.set(p.refEventId, { type: e.type, note: p.note, memberId: p.memberId, createdAt: e.createdAt });
     }
   }
   const memberName = new Map(members.map((m) => [m.id, m.name]));
@@ -75,6 +77,8 @@ export async function getLedgerPage(db: D1Database, circleId: string) {
       status: decision ? (decision.type === 'confirm' ? 'confirmed' : 'disputed') : e.type === 'contribution' || e.type === 'payout' ? 'pending' : 'recorded',
       evidenceSha256: p.evidenceSha256 || null,
       note: decision?.note ?? p.note ?? null,
+      decidedByMemberName: decision ? memberName.get(decision.memberId) ?? null : null,
+      decidedAt: decision?.createdAt ?? null,
     });
   }
 

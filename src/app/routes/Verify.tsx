@@ -125,6 +125,24 @@ export default function Verify() {
               </p>
             </div>
           </section>
+
+          <section className="seal-explainer">
+            <h2 className="micro">How the seal works</h2>
+            <ol className="seal-steps">
+              <li>
+                <span className="mono">01</span>
+                Each accepted entry is hashed together with the entry before it.
+              </li>
+              <li>
+                <span className="mono">02</span>
+                The head hash commits to the whole history, in order.
+              </li>
+              <li>
+                <span className="mono">03</span>
+                Anyone can recompute it from the proof - no need to trust us.
+              </li>
+            </ol>
+          </section>
         </>
       )}
     </main>
