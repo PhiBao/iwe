@@ -3,4 +3,5 @@ export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   SESSION_SECRET: string;
+  APP_BASE_URL?: string;
 }
