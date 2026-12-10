@@ -2,6 +2,7 @@ import { ulid } from '@/shared/ids';
 import { todayISO } from '@/shared/dates';
 import type { CreateCircleInput } from '@/shared/schemas';
 import { GENESIS_HASH } from './chain';
+import { generateRounds } from './rounds';
 import { newToken, tokenHash } from './tokens';
 
 export interface CreatedCircle {
@@ -27,6 +28,14 @@ export async function createCircle(db: D1Database, input: CreateCircleInput): Pr
     token: newToken(),
   }));
   const hashes = await Promise.all(members.map((m) => tokenHash(m.token)));
+
+  const roundPlans = generateRounds({
+    startDate,
+    frequency: input.frequency,
+    members: members.map((m) => ({ id: m.id, payoutPosition: m.position })),
+    mode: input.rotationMode,
+    seed: drawSeed,
+  });
 
   const statements = [
     db
@@ -54,6 +63,11 @@ export async function createCircle(db: D1Database, input: CreateCircleInput): Pr
            VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
         )
         .bind(m.id, circleId, m.name, m.phone, JSON.stringify(m.aliases), m.position, hashes[i], createdAt),
+    ),
+    ...roundPlans.map((r) =>
+      db
+        .prepare(`INSERT INTO rounds (id, circle_id, idx, due_date, beneficiary_member_id, status) VALUES (?, ?, ?, ?, ?, 'open')`)
+        .bind(ulid(), circleId, r.idx, r.dueDate, r.beneficiaryMemberId),
     ),
   ];
   await db.batch(statements);
