@@ -31,6 +31,7 @@ const Transfer = z.object({
   source_quote: z.string(),
 });
 const Result = z.object({ transfers: z.array(Transfer) });
+type Extraction = z.infer<typeof Result>;
 
 const SYSTEM = `You are an extraction engine for a Nigerian ajo savings group.
 Read the evidence (chat text or a transfer receipt image) and extract every payment attempt.
@@ -46,7 +47,7 @@ Rules:
 
 type Msg = { role: 'system' | 'user'; content: string | unknown[] };
 
-async function call(model: string, messages: Msg[]): Promise<Result> {
+async function call(model: string, messages: Msg[]): Promise<Extraction> {
   const res = await fetch(`${BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
