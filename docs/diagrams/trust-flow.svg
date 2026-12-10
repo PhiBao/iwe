@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="iwe-trust-title iwe-trust-desc" font-family="'Instrument Sans', system-ui, sans-serif">
+  <title id="iwe-trust-title">How Iwe builds trust</title>
+  <desc id="iwe-trust-desc">Five layers: evidence, machine reading, human judgment, the hash-chain seal, and public verification, with the rule that a failed receipt is always refused.</desc>
+
+  <rect width="900" height="520" fill="#F6F1E6"/>
+
+  <text x="64" y="40" font-family="'Instrument Serif', Georgia, serif" font-size="26" fill="#152019">How the trust is built</text>
+  <text x="64" y="58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5F665C">EVIDENCE → MACHINE → HUMANS → SEAL → ANYONE</text>
+
+  <defs>
+    <marker id="iwe-trust-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3C4A41"/>
+    </marker>
+  </defs>
+
+  <g stroke="#3C4A41" stroke-width="1.3" fill="none" marker-end="url(#iwe-trust-arrow)">
+    <path d="M334 148 V166"/>
+    <path d="M334 230 V248"/>
+    <path d="M334 312 V330"/>
+    <path d="M334 394 V412"/>
+    <path d="M604 198 H636" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- 01 evidence -->
+  <g>
+    <rect x="64" y="84" width="540" height="64" rx="6" fill="#FBF7EE" stroke="#152019" stroke-width="1.3"/>
+    <text x="84" y="122" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#C6402A">01</text>
+    <text x="120" y="114" font-family="'Instrument Serif', Georgia, serif" font-size="20" fill="#152019">Evidence</text>
+    <text x="120" y="132" font-size="12" fill="#3C4A41">Group chat pasted, transfer receipts uploaded - the record starts from what already happened.</text>
+  </g>
+
+  <!-- 02 machine reading (accent) -->
+  <g>
+    <rect x="64" y="166" width="540" height="64" rx="6" fill="#FBF7EE" stroke="#C6402A" stroke-width="1.3"/>
+    <rect x="64" y="166" width="5" height="64" fill="#C6402A"/>
+    <text x="84" y="204" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#C6402A">02</text>
+    <text x="120" y="196" font-family="'Instrument Serif', Georgia, serif" font-size="20" fill="#152019">Machine reading</text>
+    <text x="120" y="214" font-size="12" fill="#3C4A41">The model extracts transfers with source quotes; the matcher links them to members and rounds.</text>
+  </g>
+
+  <!-- 03 human judgment (accent) -->
+  <g>
+    <rect x="64" y="248" width="540" height="64" rx="6" fill="#FBF7EE" stroke="#C6402A" stroke-width="1.3"/>
+    <rect x="64" y="248" width="5" height="64" fill="#C6402A"/>
+    <text x="84" y="286" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#C6402A">03</text>
+    <text x="120" y="278" font-family="'Instrument Serif', Georgia, serif" font-size="20" fill="#152019">Human judgment</text>
+    <text x="120" y="296" font-size="12" fill="#3C4A41">A person accepts each entry, and the member who is collecting confirms receipt - never the payer.</text>
+  </g>
+
+  <!-- 04 seal -->
+  <g>
+    <rect x="64" y="330" width="540" height="64" rx="6" fill="#EDE5D3" stroke="#152019" stroke-width="1.3"/>
+    <text x="84" y="368" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#C6402A">04</text>
+    <text x="120" y="360" font-family="'Instrument Serif', Georgia, serif" font-size="20" fill="#152019">The seal</text>
+    <text x="120" y="378" font-size="12" fill="#3C4A41">Every accepted event is appended to a SHA-256 chain; the head commits to the whole history.</text>
+  </g>
+
+  <!-- 05 anyone -->
+  <g>
+    <rect x="64" y="412" width="540" height="64" rx="6" fill="#FBF7EE" stroke="#152019" stroke-width="1.3"/>
+    <text x="84" y="450" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#C6402A">05</text>
+    <text x="120" y="442" font-family="'Instrument Serif', Georgia, serif" font-size="20" fill="#152019">Anyone can check</text>
+    <text x="120" y="460" font-size="12" fill="#3C4A41">A public page recomputes the chain, and an offline script verifies the exported proof.</text>
+  </g>
+
+  <!-- annotation -->
+  <g>
+    <rect x="636" y="166" width="200" height="120" rx="6" fill="#F6F1E6" stroke="#8F5600" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="652" y="190" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#8F5600">HARD RULE</text>
+    <text x="652" y="212" font-size="12" fill="#152019">A receipt that says</text>
+    <text x="652" y="228" font-size="12" font-weight="600" fill="#6E1B1B">FAILED</text>
+    <text x="652" y="244" font-size="12" fill="#152019">is refused. It can never</text>
+    <text x="652" y="260" font-size="12" fill="#152019">count as paid.</text>
+  </g>
+
+  <text x="64" y="504" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing=".8" fill="#5F665C">THE PUBLIC PAGE SHOWS NAMES, AMOUNTS AND HASHES - NEVER RECEIPTS OR ACCOUNT NUMBERS.</text>
+</svg>

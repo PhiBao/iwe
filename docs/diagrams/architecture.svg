@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="iwe-arch-title iwe-arch-desc" font-family="'Instrument Sans', system-ui, sans-serif">
+  <title id="iwe-arch-title">Iwe architecture</title>
+  <desc id="iwe-arch-desc">A React single-page app talks to a Cloudflare Worker API which reads and writes D1, stores evidence in R2, and calls SandBase language models for extraction.</desc>
+
+  <rect width="1000" height="440" fill="#F6F1E6"/>
+
+  <text x="64" y="40" font-family="'Instrument Serif', Georgia, serif" font-size="26" fill="#152019">Iwe architecture</text>
+  <text x="64" y="58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#5F665C">ONE WORKER · ONE DEPLOY · NO CUSTODY</text>
+
+  <!-- connectors first (behind boxes) -->
+  <defs>
+    <marker id="iwe-arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3C4A41"/>
+    </marker>
+  </defs>
+
+  <g stroke="#3C4A41" stroke-width="1.5" fill="none" marker-end="url(#iwe-arch-arrow)">
+    <!-- browser -> worker -->
+    <path d="M288 144 H384"/>
+    <!-- worker top -> D1 -->
+    <path d="M480 96 V72 H704"/>
+    <!-- worker right -> R2 -->
+    <path d="M608 144 H664 V208 H704"/>
+    <!-- worker bottom -> SandBase -->
+    <path d="M520 192 V328 H704"/>
+  </g>
+
+  <!-- connector labels with opaque masks -->
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" letter-spacing=".8" fill="#3C4A41" text-anchor="middle">
+    <rect x="310" y="132" width="54" height="14" fill="#F6F1E6"/>
+    <text x="337" y="143">FETCH /API</text>
+
+    <rect x="532" y="64" width="36" height="14" fill="#F6F1E6"/>
+    <text x="550" y="75">SQL</text>
+
+    <rect x="672" y="170" width="60" height="14" fill="#F6F1E6"/>
+    <text x="702" y="181">EVIDENCE</text>
+
+    <rect x="528" y="254" width="42" height="14" fill="#F6F1E6"/>
+    <text x="549" y="265">EXTRACT</text>
+  </g>
+
+  <!-- browser -->
+  <g>
+    <rect x="64" y="96" width="224" height="96" rx="6" fill="#FBF7EE" stroke="#152019" stroke-width="1.5"/>
+    <rect x="80" y="112" width="40" height="16" rx="2" fill="#152019"/>
+    <text x="100" y="123.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#F6F1E6">APP</text>
+    <text x="80" y="152" font-size="15" font-weight="600" fill="#152019">Browser SPA</text>
+    <text x="80" y="170" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#5F665C">React 19 · Vite · served by the Worker</text>
+  </g>
+
+  <!-- worker -->
+  <g>
+    <rect x="384" y="96" width="224" height="96" rx="6" fill="#FBF7EE" stroke="#152019" stroke-width="1.5"/>
+    <rect x="400" y="112" width="62" height="16" rx="2" fill="#152019"/>
+    <text x="431" y="123.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#F6F1E6">WORKER</text>
+    <text x="400" y="152" font-size="15" font-weight="600" fill="#152019">API + chain service</text>
+    <text x="400" y="170" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#5F665C">Hono · SHA-256 append · auth</text>
+  </g>
+
+  <!-- D1 -->
+  <g>
+    <rect x="704" y="48" width="208" height="80" rx="6" fill="#EDE5D3" stroke="#152019" stroke-width="1.5"/>
+    <text x="720" y="76" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#5F665C">STORE</text>
+    <text x="720" y="96" font-size="15" font-weight="600" fill="#152019">D1</text>
+    <text x="720" y="113" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#5F665C">circles · members · events</text>
+  </g>
+
+  <!-- R2 -->
+  <g>
+    <rect x="704" y="168" width="208" height="80" rx="6" fill="#EDE5D3" stroke="#152019" stroke-width="1.5"/>
+    <text x="720" y="196" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#5F665C">STORE</text>
+    <text x="720" y="216" font-size="15" font-weight="600" fill="#152019">R2</text>
+    <text x="720" y="233" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#5F665C">receipt images · private</text>
+  </g>
+
+  <!-- SandBase -->
+  <g>
+    <rect x="704" y="288" width="208" height="80" rx="6" fill="#FBF7EE" stroke="#152019" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="720" y="316" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="1" fill="#5F665C">EXTERNAL</text>
+    <text x="720" y="336" font-size="15" font-weight="600" fill="#152019">SandBase models</text>
+    <text x="720" y="353" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#5F665C">text + vision extraction</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(64,404)" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing=".8" fill="#5F665C">
+    <rect x="0" y="-8" width="14" height="10" rx="2" fill="#FBF7EE" stroke="#152019"/>
+    <text x="20" y="1">OUR CODE</text>
+    <rect x="110" y="-8" width="14" height="10" rx="2" fill="#EDE5D3" stroke="#152019"/>
+    <text x="130" y="1">STATE</text>
+    <rect x="206" y="-8" width="14" height="10" rx="2" fill="#FBF7EE" stroke="#152019" stroke-dasharray="3 2"/>
+    <text x="226" y="1">EXTERNAL</text>
+  </g>
+</svg>
