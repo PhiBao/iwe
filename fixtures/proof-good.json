@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "circleId": "demo-proof",
+  "head": "3ffd77731bd83493c336b5f2a8406fb8353719ada76706698bfbe569dfded86a",
+  "length": 3,
+  "events": [
+    {
+      "seq": 1,
+      "type": "contribution",
+      "payloadJson": "{\"amountKobo\":2000000,\"evidenceSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"memberId\":\"M1\",\"paidAt\":\"2026-10-04T13:31:00.000Z\",\"roundId\":\"R1\"}",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "84e5a1f25da3bac66391ec980887b5d0691c289bfc5342026a43d8d7c313a0c2"
+    },
+    {
+      "seq": 2,
+      "type": "contribution",
+      "payloadJson": "{\"amountKobo\":2000000,\"evidenceSha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"memberId\":\"M2\",\"paidAt\":\"2026-10-05T08:08:00.000Z\",\"roundId\":\"R1\"}",
+      "prevHash": "84e5a1f25da3bac66391ec980887b5d0691c289bfc5342026a43d8d7c313a0c2",
+      "hash": "f782026f3b42fa490f70a314e6bf12c1e4a3d868719049b88ce64b6177bbe4a2"
+    },
+    {
+      "seq": 3,
+      "type": "confirm",
+      "payloadJson": "{\"memberId\":\"M1\",\"refEventId\":\"EV1\"}",
+      "prevHash": "f782026f3b42fa490f70a314e6bf12c1e4a3d868719049b88ce64b6177bbe4a2",
+      "hash": "3ffd77731bd83493c336b5f2a8406fb8353719ada76706698bfbe569dfded86a"
+    }
+  ]
+}
