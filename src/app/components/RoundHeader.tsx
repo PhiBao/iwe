@@ -16,6 +16,7 @@ export function RoundHeader({ round }: { round: LedgerRound }) {
       <div className="round-numbers mono">
         <span>{formatNaira(round.potKobo)} pot</span>
         <span>{formatNaira(round.confirmedKobo)} received</span>
+        {round.collectedKobo > 0 && <span className="round-collected">collected {formatNaira(round.collectedKobo)}</span>}
         <span className="round-progress">{paid}/{total}</span>
         <span className={`chip ${round.settled ? 'chip--successful' : 'chip--medium'}`}>
           {round.settled ? 'settled' : 'open'}

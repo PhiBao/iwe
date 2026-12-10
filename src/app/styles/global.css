@@ -1224,3 +1224,6 @@ svg {
   color: var(--muted);
   max-width: 52ch;
 }
+.round-collected {
+  color: var(--leaf);
+}
