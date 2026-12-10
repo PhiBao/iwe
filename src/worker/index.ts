@@ -9,6 +9,7 @@ import { events } from './routes/events';
 import { extraction } from './routes/extract';
 import { health } from './routes/health';
 import { proposals } from './routes/proposals';
+import { publicRoutes } from './routes/public';
 
 const app = new Hono<AppEnv>();
 
@@ -26,6 +27,7 @@ app.route('/api/circles', extraction);
 app.route('/api/evidence', evidence);
 app.route('/api', proposals);
 app.route('/api', events);
+app.route('/api/public', publicRoutes);
 
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Route not found' } }, 404));
 app.onError(errorHandler);
