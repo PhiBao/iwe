@@ -6,9 +6,10 @@ import { AppError } from '../middleware/errors';
 export const GENESIS_HASH = '0'.repeat(64);
 
 export async function sha256Hex(input: string | ArrayBuffer | Uint8Array): Promise<string> {
-  const data =
+  const bytes =
     typeof input === 'string' ? new TextEncoder().encode(input) : input instanceof Uint8Array ? input : new Uint8Array(input);
-  const digest = await crypto.subtle.digest('SHA-256', data);
+  const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  const digest = await crypto.subtle.digest('SHA-256', buffer);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
