@@ -16,5 +16,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "EVIDENCE",
+      "bucket_name": "iwe-evidence"
+    }
+  ],
   "observability": { "enabled": true }
 }

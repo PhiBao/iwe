@@ -9,11 +9,12 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const isForm = init?.body instanceof FormData;
   const res = await fetch(path, {
     ...init,
     credentials: 'same-origin',
     headers: {
-      ...(init?.body ? { 'content-type': 'application/json' } : {}),
+      ...(init?.body && !isForm ? { 'content-type': 'application/json' } : {}),
       ...init?.headers,
     },
   });
@@ -21,6 +22,33 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const data = text ? JSON.parse(text) : null;
   if (!res.ok) throw new ApiError(res.status, data?.error?.message ?? 'Request failed', data?.error?.code);
   return data as T;
+}
+
+export interface CircleResponse {
+  circle: {
+    id: string;
+    name: string;
+    contributionKobo: number;
+    frequency: 'weekly' | 'monthly';
+    rotationMode: 'fixed' | 'draw';
+    startDate: string;
+    chainHead: string;
+    chainLength: number;
+    isDemo: boolean;
+    createdAt: string;
+  };
+  members: Array<{ id: string; name: string; phone: string | null; payoutPosition: number; joinedAt: string | null }>;
+}
+
+export interface EvidenceItem {
+  id: string;
+  circle_id: string;
+  kind: 'text' | 'image';
+  source: 'chat' | 'receipt' | 'manual';
+  sha256: string;
+  mime: string | null;
+  uploaded_by_member_id: string | null;
+  created_at: string;
 }
 
 export interface CreateCircleResponse {
@@ -37,4 +65,32 @@ export function createCircleRequest(body: {
   members: Array<{ name: string; phone?: string }>;
 }) {
   return api<CreateCircleResponse>('/api/circles', { method: 'POST', body: JSON.stringify(body) });
+}
+
+export function getCircle(circleId: string) {
+  return api<CircleResponse>(`/api/circles/${circleId}`);
+}
+
+export function listEvidence(circleId: string) {
+  return api<{ evidence: EvidenceItem[] }>(`/api/circles/${circleId}/evidence`);
+}
+
+export function addTextEvidence(circleId: string, text: string, source: 'chat' | 'receipt' | 'manual') {
+  return api<{ id: string; sha256: string }>(`/api/circles/${circleId}/evidence/text`, {
+    method: 'POST',
+    body: JSON.stringify({ text, source }),
+  });
+}
+
+export function uploadEvidence(circleId: string, file: File) {
+  const form = new FormData();
+  form.append('file', file);
+  return api<{ id: string; sha256: string; mime: string }>(`/api/circles/${circleId}/evidence/file`, {
+    method: 'POST',
+    body: form,
+  });
+}
+
+export function deleteEvidence(evidenceId: string) {
+  return api<{ ok: boolean }>(`/api/evidence/${evidenceId}`, { method: 'DELETE' });
 }
