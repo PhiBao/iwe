@@ -30,3 +30,25 @@ export function useAdminBootstrap(circleId: string | undefined): { state: Bootst
 
   return { state, error };
 }
+
+/** Exchanges the /m/:token invite link for a member session. */
+export function useMemberBootstrap(token: string | undefined): { state: BootstrapState; error: string | null } {
+  const [state, setState] = useState<BootstrapState>('working');
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!token) {
+      setState('error');
+      setError('This link is incomplete');
+      return;
+    }
+    api<{ ok: boolean }>('/api/auth/member', { method: 'POST', body: JSON.stringify({ token }) })
+      .then(() => setState('ready'))
+      .catch((e: Error) => {
+        setError(e.message);
+        setState('error');
+      });
+  }, [token]);
+
+  return { state, error };
+}
