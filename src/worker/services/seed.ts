@@ -106,6 +106,25 @@ export async function seedDemo(db: D1Database): Promise<SeedResult> {
     }
   }
 
+  // Round 3 story: a disputed payment was re-sent and confirmed.
+  const round3 = rounds[2];
+  const fatima = members[5];
+  if (round3 && fatima) {
+    const resent = await appendEvent(db, created.circleId, 'contribution', {
+      memberId: fatima.id,
+      roundId: round3.id,
+      amountKobo: CONTRIBUTION,
+      paidAt: '2026-11-04T12:00:00.000Z',
+      evidenceSha256: evidenceSha,
+      note: 'Re-sent after the dispute',
+    });
+    await appendEvent(db, created.circleId, 'confirm', {
+      refEventId: resent.id,
+      memberId: round3.beneficiary_member_id,
+      note: 'Got it this time',
+    });
+  }
+
   const nextRound = rounds[3]!;
   const proposalRows = [
     { member: members[1]!, status: 'successful', amount: CONTRIBUTION, quote: '[10/12/2026] Tunde: I don send 20k for December' },

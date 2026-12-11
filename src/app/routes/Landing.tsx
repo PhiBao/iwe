@@ -68,6 +68,27 @@ export default function Landing() {
           </ol>
         </section>
 
+        <section className="why shell">
+          <h2 className="micro">Why Iwe, and not another ajo app</h2>
+          <ol className="why-grid">
+            <li>
+              <span className="why-old mono">A book one person types</span>
+              <span className="why-new serif">Read from the evidence</span>
+              <p>The receipts and the chat already exist. Iwe reads them instead of asking you to retype the month.</p>
+            </li>
+            <li>
+              <span className="why-old mono">An admin approves</span>
+              <span className="why-new serif">The receiver confirms</span>
+              <p>The member collecting the pot says what actually arrived. Nobody confirms their own payment.</p>
+            </li>
+            <li>
+              <span className="why-old mono">A notebook can be edited</span>
+              <span className="why-new serif">The seal shows if it was</span>
+              <p>Every entry is chained. Export the proof and recompute it yourself - no need to trust Iwe.</p>
+            </li>
+          </ol>
+        </section>
+
         <section className="proof-strip">
           <div className="shell proof-strip-inner mono">
             <span>No money passes through Iwe.</span>

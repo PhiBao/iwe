@@ -1272,3 +1272,45 @@ svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- why iwe ---- */
+.why {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.why-grid {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+}
+.why-grid li {
+  display: grid;
+  gap: var(--space-2);
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-4);
+}
+.why-old {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.why-new {
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+.why-grid p {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+@media (max-width: 860px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
