@@ -96,10 +96,16 @@ Environment variables: `LLM_BASE_URL`, `LLM_TEXT_MODEL`, `LLM_VISION_MODEL`, `AP
 
 ## Demo
 
-- Deployed app: https://iwe.kiter0211.workers.dev
+- Deployed app: https://iwe.kiter0211.workers.dev · judge tour: https://iwe.kiter0211.workers.dev/demo
 - Demo flow: open the demo book → Tray → paste the demo chat → Read → inspect a failed receipt (refused) → accept a good one → open a member link → confirm receipt → verify page → download proof → run the verifier.
-- Required setup: none for the public verify page; the seeded owner/member links for the interactive demo.
+- Required setup: none.
 - Try first: the failed receipt. It is the honest core - the book refuses money it cannot see arrive.
+
+![The book](docs/screens/book-desktop.png)
+
+![The member page, on a phone](docs/screens/member-mobile.png)
+
+![The public record](docs/screens/verify-desktop.png)
 
 ## Verification
 
